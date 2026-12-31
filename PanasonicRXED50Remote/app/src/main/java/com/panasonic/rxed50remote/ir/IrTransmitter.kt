@@ -4,6 +4,7 @@ import android.content.Context
 import android.hardware.ConsumerIrManager
 import android.media.AudioAttributes
 import android.media.AudioFormat
+import android.media.AudioManager
 import android.media.AudioTrack
 import kotlin.math.PI
 import kotlin.math.roundToInt
@@ -26,6 +27,26 @@ class IrTransmitter(context: Context) {
 
     private val consumerIr: ConsumerIrManager? =
         context.getSystemService(Context.CONSUMER_IR_SERVICE) as? ConsumerIrManager
+    private val audioManager: AudioManager? =
+        context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+
+    fun getMediaVolumePercent(): Int {
+        val am = audioManager ?: return 100
+        val max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+        val cur = am.getStreamVolume(AudioManager.STREAM_MUSIC)
+        return (cur * 100) / max
+    }
+
+    fun maximizeMediaVolume(): Boolean {
+        val am = audioManager ?: return false
+        return try {
+            val max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+            am.setStreamVolume(AudioManager.STREAM_MUSIC, max, 0)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
 
     val hasBuiltInIr: Boolean
         get() = try {
@@ -153,10 +174,13 @@ class IrTransmitter(context: Context) {
                 }
             }.start()
 
+            val volPct = getMediaVolumePercent()
+            val volNote = if (volPct < 85) " (⚠ ارفع صوت الوسائط إلى 100% — الحالي $volPct%)" else ""
+
             TransmitResult(
                 success = true,
                 modeUsed = if (stereoAntiPhase) TransmitMode.AUDIO_IR_STEREO else TransmitMode.AUDIO_IR_MONO,
-                message = "تم الإرسال عبر محول الصوت (${audioFreq.toInt()} Hz → ${carrierHz / 1000.0} kHz IR)"
+                message = "تم الإرسال عبر محول الصوت (${audioFreq.toInt()} Hz → ${carrierHz / 1000.0} kHz IR)$volNote"
             )
         } catch (e: Exception) {
             TransmitResult(

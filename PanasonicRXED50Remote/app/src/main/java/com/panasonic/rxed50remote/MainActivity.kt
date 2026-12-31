@@ -14,6 +14,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Spinner
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.google.android.material.button.MaterialButton
@@ -167,6 +168,27 @@ class MainActivity : AppCompatActivity() {
             chipGroup.addView(chip)
         }
         hwCard.addView(chipGroup)
+
+        val helperRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(8) }
+        }
+        helperRow.addView(makeActionButton("رفع الصوت 100%", null, R.color.surface_elevated) {
+            val ok = transmitter.maximizeMediaVolume()
+            tvTelemetryTitle.text = if (ok) {
+                "✓ تم رفع صوت الوسائط إلى 100% لتشغيل قطعة IR"
+            } else {
+                "⚠ تعذر تعديل الصوت تلقائياً — ارفعه يدوياً إلى 100%"
+            }
+        })
+        helperRow.addView(makeActionButton("دليل توصيل IR", null, R.color.accent_cyan) {
+            showWiringGuideDialog()
+        })
+        hwCard.addView(helperRow)
+
         root.addView(hwCard)
 
         // Tabs
@@ -519,5 +541,31 @@ class MainActivity : AppCompatActivity() {
         )
         tvTelemetryTitle.text = "${if (result.success) "✓" else "⚠"} $label — ${result.message}"
         tvTelemetryDetail.text = "Kaseikyo 48-bit: [$hex] • ${KaseikyoProtocol.CARRIER_FREQUENCY_HZ / 1000.0} kHz"
+    }
+
+    private fun showWiringGuideDialog() {
+        val message = """
+            بما أن هاتف OnePlus 11 لا يحتوي على مرسل IR داخلي (والكاميرا أو الفلاش لا يمكنهما إرسال إشارات IR)، يمكنك تشغيل كاسيت Panasonic RX-ED50 بسهولة بإحدى طريقتين:
+
+            1) استخدام قطعة 3.5mm Audio-IR جاهزة:
+            • وصّل محول (USB-C إلى 3.5mm) في الهاتف.
+            • وصّل قطعة الـ IR في منفذ 3.5mm.
+            • اختر وضع «محول صوت 2-LED» واضغط «رفع الصوت 100%».
+            • وجّه القطعة نحو حساس الكاسيت من مسافة قريبة.
+
+            2) صنع قطعة IR يدوياً بـ 2 LED (من أي ريموت قديم):
+            • أحضر 2 دايود أشعة تحت حمراء (IR LED 940nm).
+            • وصّلهما معاً عكسياً على التوازي: موجب الأول مع سالب الثاني، وسالب الأول مع موجب الثاني.
+            • وصّل أحد الطرفين بسلك Left (L) والطرف الآخر بسلك Right (R) في جاك 3.5mm (بدون استخدام الأرضي GND).
+            • وصّل الجاك بمحول USB-C إلى 3.5mm واختر «محول صوت 2-LED» وارفع الصوت 100%.
+
+            ملاحظة: إذا كنت تستخدم هاتفاً آخر يدعم IR داخلي (مثل OnePlus 11R أو 12)، اختر «IR داخلي» مباشرة.
+        """.trimIndent()
+
+        AlertDialog.Builder(this)
+            .setTitle("دليل توصيل IR لهاتف OnePlus 11")
+            .setMessage(message)
+            .setPositiveButton("فهمت", null)
+            .show()
     }
 }
