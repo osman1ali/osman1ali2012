@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">ستارة الخصوصية</string>
+    <string name="app_subtitle">تعتيم جانبي ذكي لحماية شاشتك من المتطفلين</string>
+    <string name="tile_label">تعتيم الجوانب</string>
+
+    <string name="status_active">الحالة: التعتيم شغال الآن</string>
+    <string name="status_inactive">الحالة: متوقف</string>
+
+    <string name="btn_start_shade">تشغيل التعتيم</string>
+    <string name="btn_stop_shade">إيقاف التعتيم</string>
+
+    <string name="permission_title">صلاحية مطلوبة</string>
+    <string name="permission_desc">لتشغيل التعتيم فوق التطبيقات ولوحة المفاتيح، اسمح للتطبيق بالظهور فوق التطبيقات الأخرى.</string>
+    <string name="btn_grant_permission">منح الصلاحية الآن</string>
+
+    <string name="label_side_width">عرض التعتيم من الجانبين</string>
+    <string name="label_opacity">درجة التعتيم</string>
+    <string name="label_soft_edge">تدرّج ناعم للحواف</string>
+    <string name="desc_soft_edge">يجعل التعتيم يتلاشى تدريجياً نحو منتصف الشاشة</string>
+
+    <string name="tip_title">نصيحة سريعة (OnePlus)</string>
+    <string name="tip_desc">تقدر تضيف زر "تعتيم الجوانب" في شريط الإشعارات السريع (Quick Settings) لتشغيله أو إيقافه بلمسة واحدة من أي تطبيق.</string>
+
+    <string name="percent_format">%1$d%%</string>
+
+    <string name="notification_channel_name">خدمة ستارة الخصوصية</string>
+    <string name="notification_channel_desc">إشعار مستمر أثناء تشغيل التعتيم الجانبي</string>
+    <string name="notification_title">ستارة الخصوصية مفعّلة</string>
+    <string name="notification_text">التعتيم الجانبي يعمل الآن</string>
+    <string name="action_stop">إيقاف</string>
+</resources>
