@@ -10,12 +10,12 @@ object ShadePrefs {
     private const val KEY_SOFT_EDGE = "soft_edge"
 
     const val DEFAULT_WIDTH_PERCENT = 22
-    const val MIN_WIDTH_PERCENT = 8
-    const val MAX_WIDTH_PERCENT = 42
+    const val MIN_WIDTH_PERCENT = 10
+    const val MAX_WIDTH_PERCENT = 100
 
     const val DEFAULT_OPACITY_PERCENT = 72
     const val MIN_OPACITY_PERCENT = 20
-    const val MAX_OPACITY_PERCENT = 80
+    const val MAX_OPACITY_PERCENT = 90
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)

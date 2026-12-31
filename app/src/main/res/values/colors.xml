@@ -1,8 +1,8 @@
 <resources>
     <color name="bg_dark">#0D0F14</color>
-    <color name="card_dark">#181C24</color>
-    <color name="card_warning">#2A1F14</color>
-    <color name="stroke_subtle">#262C38</color>
+    <color name="card_dark">#CC141822</color>
+    <color name="card_warning">#DD2A1F14</color>
+    <color name="stroke_subtle">#40FFFFFF</color>
     <color name="text_primary">#F3F4F6</color>
     <color name="text_secondary">#9CA3AF</color>
     <color name="accent_primary">#3B82F6</color>

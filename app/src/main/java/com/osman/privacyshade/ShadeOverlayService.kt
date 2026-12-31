@@ -239,8 +239,7 @@ class ShadeOverlayService : Service() {
     }
 
     private fun computeAlpha(): Float {
-        // Keep <= 0.80f so Android 12+ untrusted touch protection always passes touches through.
-        return (ShadePrefs.getOpacityPercent(this) / 100f).coerceIn(0.15f, 0.80f)
+        return (ShadePrefs.getOpacityPercent(this) / 100f).coerceIn(0.20f, 0.90f)
     }
 
     @Suppress("DEPRECATION")

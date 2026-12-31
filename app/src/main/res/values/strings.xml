@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">ستارة الخصوصية</string>
+    <string name="app_name">ستارة تعتيم مستر علي عثمان</string>
     <string name="app_subtitle">تعتيم جانبي ذكي لحماية شاشتك من المتطفلين</string>
     <string name="tile_label">تعتيم الجوانب</string>
 
@@ -25,7 +25,7 @@
 
     <string name="notification_channel_name">خدمة ستارة الخصوصية</string>
     <string name="notification_channel_desc">إشعار مستمر أثناء تشغيل التعتيم الجانبي</string>
-    <string name="notification_title">ستارة الخصوصية مفعّلة</string>
+    <string name="notification_title">ستارة تعتيم مستر علي عثمان مفعّلة</string>
     <string name="notification_text">التعتيم الجانبي يعمل الآن</string>
     <string name="action_stop">إيقاف</string>
 </resources>
